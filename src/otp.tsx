@@ -1,4 +1,4 @@
-import { getPreferenceValues, List } from "@raycast/api";
+import { Color, getPreferenceValues, List } from "@raycast/api";
 import { useEffect, useState } from "react";
 import { CopyPasteActions } from "./lib/actions";
 import { currentCode, loadAccounts, type OtpAccount, resolveConfigPath, secondsRemaining } from "./lib/totp";
@@ -51,8 +51,13 @@ export default function Command() {
             <List.Item
               key={`${account.name}:${index}`}
               title={account.name}
-              subtitle={code}
-              accessories={[{ text: `${remaining}s` }]}
+              accessories={[
+                {
+                  tooltip: code,
+                  text: code === "<FAILED>" ? { value: "无法生成", color: Color.SecondaryText } : code,
+                },
+                { tag: `${String(remaining).padStart(2, "0")}s` },
+              ]}
               actions={code === "<FAILED>" ? undefined : <CopyPasteActions content={code} />}
             />
           );

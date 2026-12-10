@@ -3,6 +3,7 @@ import { createHash } from "crypto";
 export interface TransformItem {
   title: string;
   value: string;
+  section: "命名" | "编码";
 }
 
 const FAILED = "<FAILED>";
@@ -107,16 +108,16 @@ export function transformString(str: string): TransformItem[] {
   const kebab = words.map((word) => word.toLowerCase()).join("-");
 
   return [
-    { title: "小写驼峰", value: camel },
-    { title: "大写驼峰", value: pascal },
-    { title: "大写下划线", value: upperSnake },
-    { title: "小写下划线", value: lowerSnake },
-    { title: "小写中横线", value: kebab },
-    { title: "URL 编码", value: encodeURIComponent(str) },
-    { title: "URL 解码", value: urlDecode(str) },
-    { title: "Base64 编码", value: Buffer.from(str, "utf8").toString("base64") },
-    { title: "Base64 解码", value: base64Decode(str) },
-    { title: "MD5 编码", value: createHash("md5").update(str).digest("hex") },
-    { title: "SHA1 编码", value: createHash("sha1").update(str).digest("hex") },
+    { section: "命名", title: "小写驼峰", value: camel },
+    { section: "命名", title: "大写驼峰", value: pascal },
+    { section: "命名", title: "大写下划线", value: upperSnake },
+    { section: "命名", title: "小写下划线", value: lowerSnake },
+    { section: "命名", title: "小写中横线", value: kebab },
+    { section: "编码", title: "URL 编码", value: encodeURIComponent(str) },
+    { section: "编码", title: "URL 解码", value: urlDecode(str) },
+    { section: "编码", title: "Base64 编码", value: Buffer.from(str, "utf8").toString("base64") },
+    { section: "编码", title: "Base64 解码", value: base64Decode(str) },
+    { section: "编码", title: "MD5", value: createHash("md5").update(str).digest("hex") },
+    { section: "编码", title: "SHA1", value: createHash("sha1").update(str).digest("hex") },
   ];
 }

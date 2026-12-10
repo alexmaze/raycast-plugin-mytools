@@ -1,6 +1,6 @@
 import { List } from "@raycast/api";
 import { useEffect, useState } from "react";
-import { CopyPasteActions } from "./lib/actions";
+import { ResultItem } from "./lib/result-item";
 import { formatTime, parseTimeInput } from "./lib/time";
 
 export default function Command() {
@@ -24,14 +24,7 @@ export default function Command() {
       {items.length === 0 ? (
         <List.EmptyView title="无法解析时间" description="支持 Unix 秒、Unix 毫秒，以及 YYYY-MM-DD HH:mm:ss" />
       ) : (
-        items.map((item) => (
-          <List.Item
-            key={`${item.title}:${item.value}`}
-            title={item.title}
-            subtitle={item.value}
-            actions={<CopyPasteActions content={item.value} />}
-          />
-        ))
+        items.map((item) => <ResultItem key={`${item.title}:${item.value}`} title={item.title} value={item.value} />)
       )}
     </List>
   );
